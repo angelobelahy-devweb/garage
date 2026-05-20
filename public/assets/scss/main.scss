@@ -1,0 +1,27 @@
+@import "bases/color";
+@import "bases/breakpoint";
+@import "bases/variable";
+@import "utils/mixin";
+@import "bases/base";
+
+// Page de navigation
+@import "pages/navigation";
+// ADMIN
+@import "admin/pages/dashboard";
+// Page de caroussel
+@import "pages/caroussel";
+
+// Page d'accueil
+@import "pages/index";
+// Page de connexion
+@import "pages/login";
+// Page d'inscription
+@import "pages/register";
+// Page de contact
+@import "pages/contact";
+// Page services
+@import "pages/services";
+
+
+// Home
+@import "pages/home";

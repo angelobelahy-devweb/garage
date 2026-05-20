@@ -1,0 +1,968 @@
+.admin-main {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    width: 100%;
+    height: 100vh;
+
+    @media (max-width: $lg) {
+        display: grid;
+        grid-template-columns: 90px 1fr;
+    }
+
+    // SIDEBAR
+    &-aside {
+        @include flex(column, space-between, center);
+        padding-top: 8rem;
+        padding-bottom: 6rem;
+        gap: 1rem;
+        max-height: 100vh;
+        position: relative;
+        background-color: $color-light;
+        color: $color-primary;
+
+        @media (max-width: $lg) {
+            position: fixed;
+            background-color: $color-light;
+            top: 0;
+            left: -100%;
+            right: 0;
+            bottom: 0;
+            z-index: 10;
+        }
+
+        &-list {
+
+            @include flex(column, center, center);
+            gap: 1rem;
+
+            @media (max-width: $lg) {
+                padding-left: 2rem;
+                @include flex(column, center, center);
+            }
+
+            &-item {
+                position: relative;
+
+                &-link {
+                    font-family: 'text';
+                    @include flex(row, start, center);
+                    &:hover {
+                        color: $color-dark;
+                        padding: 5px;
+                        border-radius: 3px;
+                    }
+
+                    &-count {
+                        background-color: $color-secondary;
+                        color: $color-light;
+                        padding: 2px;
+                        border-radius: 5px;
+                        font-size: $fs-sm;
+                    }
+
+                    &-icon {
+                        @media (max-width: $lg) {
+                            background-color: $color-light-transparent;
+                            @include flex(row, center, center);
+                            width: 30px;
+                            height: 30px;
+                            clip-path: circle();
+                        }
+                    }
+                }
+
+                .admin-active {
+                    color: $color-dark;
+                    padding: 5px;
+                    border-radius: 3px;
+                    font-weight: bold;
+                }
+            }
+
+            &-btn {
+                &-logout {
+                    background-color: $color-secondary;
+                    padding: 6px;
+                    border-radius: 3px;
+                    color: $color-light;
+
+                    @media (max-width: $lg) {
+                        padding: 0;
+                        @include flex(row, center, center);
+                        width: 30px;
+                        height: 30px;
+                    }
+
+                    &:hover {
+                        background-color: $color-secondary-light;
+                    }
+
+                    &-text {
+                        @media (max-width: $lg) {
+                            display: none;
+                        }
+                    }
+                }
+
+            }
+
+
+        }
+
+
+    }
+
+    // NAVIGATION
+    &-nav {
+        // @extend .nav;
+        @include flex(row, space-between, center);
+        left: 50%;
+        transform: translateX(-50%);
+        height: 5rem;
+        z-index: 20;
+        padding: 0 1rem;
+        border-radius: 10px;
+        background-image: linear-gradient(50deg, $color-light 50%, transparent);
+        position: fixed;
+        top: 0;
+        width: 98%;
+
+        &-logo {
+            width: 62px;
+
+            @media (max-width: $md) {
+                width: 50px;
+
+            }
+
+            .image {
+                max-width: 100%;
+                max-height: 100%;
+                object-fit: cover;
+            }
+        }
+
+        &-row {
+            @include flex(row, end, center);
+            gap: 2rem;
+
+            &-icon {
+                background-color: $color-dark;
+                padding: 1rem;
+                border-radius: 3px;
+                position: relative;
+                border-radius: 50%;
+                @include flex(row, center, center);
+                width: 50px;
+                height: 50px;
+
+                &-count {
+                    position: absolute;
+                    top: -5px;
+                    right: 0;
+                    background-color: $color-secondary;
+                    font-size: 12px;
+                    padding: 2px;
+                    border-radius: 50%;
+                }
+            }
+
+            &-btn {
+                background-color: $color-secondary;
+                padding: 1rem;
+                border-radius: 3px;
+                font-size: $fs-sm
+            }
+
+            &-menu {
+                display: none;
+
+                @media (max-width: $lg) {
+                    background-color: $color-dark;
+                    display: initial;
+                    cursor: pointer;
+                    border-radius: 3px;
+                    @include flex(row, center, center);
+                    width: 40px;
+                    height: 40px;
+                    font-size: $fs-md;
+                }
+            }
+
+        }
+    }
+
+    .admin-dashboard {
+        background-color: $color-dark;
+        padding: 8rem 2rem 2rem 2rem;
+        @include flex(column, start, start);
+        gap: 2rem;
+        overflow-y: auto;
+        width: 100%;
+        position: relative;
+
+        @media (max-width: $xl) {
+            padding: 8rem 0.5rem 5rem 0.5rem;
+            gap: 1rem;
+        }
+
+        @media (max-width: $lg) {
+            position: absolute;
+            width: 100%;
+            overflow-y: auto;
+            background-color: $color-dark-light;
+        }
+
+        @media (max-width: $md) {
+            padding: 8rem 1rem 5rem 1rem;
+            gap: 1rem;
+        }
+
+        &-flex {
+            @include flex(row, space-between, center);
+            flex-wrap: wrap;
+            gap: 0.5rem;
+
+            @media (max-width: $lg) {
+                gap: 0.2rem;
+            }
+
+            @media (max-width: $md) {
+                gap: 1rem;
+            }
+
+            &-between {
+                @include flex(row, start, center);
+                gap: 0.2rem;
+                background-color: $color-light-transparent;
+                color: $color-primary;
+                width: 250px;
+                padding: 0.5rem;
+                border-radius: 10px;
+
+                @media (max-width: $lg) {
+                    width: 220px;
+                    padding: 0.3rem;
+                }
+
+                @media (max-width: $md) {
+                    width: 100%;
+                    padding: 1rem;
+                }
+
+                &-icon,
+                &-icon1 {
+                    @include flex(row, center, center);
+                    width: 50px;
+                    height: 50px;
+                    border-radius: 10px;
+                    color: $color-light;
+
+                }
+
+                &-icon {
+                    background-color: $color-secondary;
+                    width: 50px;
+                    height: 40px;
+                }
+
+                &-icon1 {
+                    background-color: $color-dark;
+                    width: 50px;
+                    height: 40px;
+                }
+
+                &-column {
+                    width: 100%;
+
+                    &-title {
+                        font-size: $fs-lg;
+                        font-weight: bold;
+                        font-family: 'titre1';
+                    }
+
+                    &-info {
+                        font-size: $fs-sm;
+                        font-family: 'text';
+
+                    }
+                }
+            }
+        }
+
+        &-column {
+            @include flex(column, start, start);
+            gap: 1rem;
+            background-color: $color-light-transparent;
+            color: $color-primary;
+            border-radius: 10px;
+            padding: 1rem;
+            height: auto;
+            // min-width: 1000px;
+
+            &-content {
+                // @include flex(column, center, center);
+                padding: 1rem;
+                max-width: 100%;
+                overflow-x: auto;
+
+                &-table {
+                    background-color: $color-light;
+                    box-shadow: 0.2rem 1rem 10px $color-light;
+                    width: 1000px;
+                    border-collapse: collapse;
+
+                    &-tr {
+                        width: 100%;
+
+                        &-th {
+                            background-color: $color-dark;
+                            color: $color-light;
+                            padding: 1rem;
+                            font-weight: bold;
+
+                        }
+
+                        &-td {
+                            background-color: $color-light;
+                            text-align: center;
+                            padding: 1rem;
+                            font-family: 'text';
+                            max-width: 200px;
+                        }
+                    }
+                }
+            }
+
+
+            &-between {
+                @include flex(row, space-between, center);
+                gap: 1rem;
+
+                &-text {
+                    font-size: $fs-md;
+                    font-family: 'text';
+
+                }
+
+                &-return {
+                    background-color: $color-secondary;
+                    color: $color-light;
+                    @include flex(row, center, center);
+                    width: 30px;
+                    height: 30px;
+                    border-radius: 50%;
+                    animation: clignotte 1s linear infinite;
+                }
+
+                @keyframes clignotte {
+                    from {
+                        background-color: $color-secondary-light;
+                    }
+
+                    to {
+                        background-color: $color-secondary;
+                    }
+                }
+
+
+
+
+                &-btn {
+                    background-image: linear-gradient(#292222c0, #000000c0), url('./../img/car/login.JPG');
+                    background-size: cover;
+                    width: 240px;
+                    padding: 1rem;
+                    border-radius: 5px;
+                    color: $color-light;
+                    text-align: center;
+
+                    &:hover {
+                        background-image: linear-gradient(#000000dc, #000000dc), url('./../img/car/login.JPG');
+                        transform: translateY(2px);
+
+                    }
+
+                    &-icon {
+                        font-size: $fs-md;
+                    }
+                }
+
+            }
+
+            &-row {
+                @include flex(row, start, center);
+                gap: 2rem;
+
+                &-text {
+                    font-family: 'text';
+                }
+
+                &-icon-bottom {
+                    font-size: $fs-md;
+                    color: $color-dark;
+                    animation: iconbottom 0.5s infinite alternate;
+                }
+
+                @keyframes iconbottom {
+                    from {
+                        transform: translateY(-2px);
+                    }
+
+                    to {
+                        transform: translateY(2px);
+                    }
+                }
+            }
+
+            &-grid {
+                width: 100%;
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 1rem;
+                position: relative;
+
+                @media (max-width: $xl) {
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                }
+
+                @media (max-width: $lg) {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                }
+
+
+                &-bloc {
+                    background-color: $color-light;
+                    padding: 1rem;
+                    border-radius: 10px;
+                    @include flex(column, start, start);
+                    gap: 5px;
+                    will-change: transform;
+                    overflow-x: hidden;
+                    position: relative;
+
+
+
+                    &-garage {
+                        width: 50px;
+                        height: 50px;
+                        overflow: hidden;
+                        position: absolute;
+                        top: 1rem;
+                        right: 1rem;
+                        border-radius: 5px;
+
+                        &-img {
+                            width: 50px;
+                            height: 50px;
+                            object-fit: cover;
+                        }
+                    }
+
+
+                    &-row {
+                        @include flex(row, center, center);
+                        gap: 1rem;
+                        flex-wrap: wrap;
+                        max-width: max-content;
+                        margin: auto;
+
+                        &-image {
+                            width: 50px;
+                            height: 50px;
+                            clip-path: circle();
+                            overflow: hidden;
+
+                            &-img {
+                                width: 100%;
+                                height: 100%;
+                                object-fit: cover;
+                            }
+                        }
+
+                        &-images {
+                            width: 100px;
+                            height: 100px;
+
+                            &-img {
+                                max-width: 100%;
+                                max-height: 100%;
+                                object-fit: cover;
+                            }
+                        }
+
+                        &-info {
+                            @include flex(column, start, start);
+                            gap: 0.5rem;
+                            width: max-content;
+
+                            &-name {
+                                font-family: 'text';
+                                font-size: $fs-md;
+                            }
+
+                            &-email {
+                                font-size: $fs-sm;
+                                font-family: 'text';
+                            }
+                        }
+
+                        &-eye,
+                        &-trash {
+                            background-color: $color-light-transparent;
+
+                            padding: 5px 1rem;
+                            border-radius: 5px;
+                            font-size: $fs-sm;
+
+                            &:hover {
+                                transform: translateY(2px);
+                            }
+                        }
+
+                        &-eye {
+                            box-shadow: 0 0 2px $color-dark;
+                            color: $color-dark;
+                            border: none;
+                            cursor: pointer;
+                        }
+
+                        &-trash {
+                            color: $color-secondary;
+                            box-shadow: 0 0 2px $color-secondary;
+                            border: none;
+                            cursor: pointer;
+                        }
+                    }
+
+
+                    &-titles {
+                        font-size: $fs-lg;
+                        font-family: 'titre';
+                        color: $color-dark;
+                        // text-shadow: -1px 1px 3px $color-primary;
+                    }
+
+                    &-title {
+                        font-size: $fs-md;
+                        font-family: 'text';
+                        color: $color-primary;
+                        // text-shadow: -1px 1px 3px $color-primary;
+                    }
+
+                    &-role {
+                        background-color: $color-light-transparent;
+                        color: #001330;
+                        padding: 5px 1rem;
+                        box-shadow: 0 0 2px $color-dark;
+                        border-radius: 5px;
+                        font-size: $fs-sm;
+                        max-width: max-content;
+                        max-height: max-content;
+                    }
+
+                    &-statut-actif {
+                        background-color: #55d47f;
+                        color: #003006;
+                        padding: 5px 1rem;
+                        box-shadow: 0 0 2px $color-dark;
+                        border-radius: 5px;
+                        font-size: $fs-sm;
+                    }
+
+                    &-statut-inactif {
+                        background-color: #c8cfcad2;
+                        color: $color-primary;
+                        padding: 5px 1rem;
+                        box-shadow: 0 0 2px $color-dark;
+                        border-radius: 5px;
+                        font-size: $fs-sm;
+                    }
+
+                    &-statut-pause {
+                        background-color: #eec302d2;
+                        color: $color-primary;
+                        padding: 5px 1rem;
+                        box-shadow: 0 0 2px $color-dark;
+                        border-radius: 5px;
+                        font-size: $fs-sm;
+                    }
+
+                    &-statut-rupture {
+                        background-color: #d83550;
+                        color: $color-light;
+                        padding: 5px 1rem;
+                        box-shadow: 0 0 2px $color-dark;
+                        border-radius: 5px;
+                        font-size: $fs-sm;
+                    }
+                }
+            }
+
+            // Voir un utilisateur
+            &-grids {
+                width: 100%;
+                display: grid;
+                grid-template-columns: 1fr 300px;
+                gap: 1rem;
+                position: relative;
+
+                @media (max-width: $xl) {
+                    display: grid;
+                    grid-template-columns: 1fr;
+                }
+
+                &-bloc {
+                    background-color: $color-light;
+                    padding: 1rem;
+                    border-radius: 10px;
+                    @include flex(column, start, start);
+                    gap: 5px;
+
+                    will-change: transform;
+                    overflow-x: hidden;
+                    max-height: 400px;
+                    overflow-y: auto;
+
+
+
+                    &-row {
+                        @include flex(row, start, center);
+                        gap: 1rem;
+                        // display: none;
+
+                        &-image {
+                            width: 50px;
+                            height: 50px;
+                            clip-path: circle();
+
+                            &-img {
+                                width: 100%;
+                                height: 100%;
+                                object-fit: cover;
+                            }
+                        }
+
+                        &-images {
+                            width: 100px;
+                            height: 100px;
+                            clip-path: circle();
+
+                            &-img {
+                                max-width: 100%;
+                                max-height: 100%;
+                                object-fit: cover;
+                            }
+                        }
+
+                        &-info {
+                            @include flex(column, start, start);
+                            gap: 0.5rem;
+
+                            &-name {
+                                font-family: 'text';
+                                font-size: $fs-md;
+                            }
+
+                            &-email {
+                                font-size: $fs-sm;
+                                font-family: 'text';
+                            }
+                        }
+
+                        &-eye,
+                        &-trash {
+                            background-color: $color-light-transparent;
+
+                            padding: 5px 1rem;
+                            border-radius: 5px;
+                            font-size: $fs-sm;
+
+                            &:hover {
+                                transform: translateY(2px);
+                            }
+                        }
+
+                        &-eye {
+                            box-shadow: 0 0 2px $color-dark;
+                            color: #001330;
+
+                        }
+
+                        &-trash {
+                            color: $color-secondary;
+                            box-shadow: 0 0 2px $color-secondary;
+                        }
+                    }
+
+                    // Left
+                    &-rows {
+                        @include flex(row, start, center);
+                        gap: 6px;
+
+                        &-image {
+                            width: 500px;
+                            height: 200px;
+                            overflow: hidden;
+
+                            @media (max-width: $xl) {
+                                width: 100px;
+                                height: 100px;
+                                clip-path: circle();
+                            }
+
+                            &-img {
+                                max-width: 100%;
+                                max-height: 100%;
+                                object-fit: contain;
+                            }
+                        }
+
+
+                        &-info {
+                            @include flex(column, start, start);
+                            gap: 0.5rem;
+
+                            &-name {
+                                font-family: 'text';
+                                font-size: $fs-md;
+                            }
+
+                            &-email {
+                                font-size: $fs-sm;
+                                font-family: 'text';
+                            }
+                        }
+                    }
+
+                    &-titles {
+                        font-size: $fs-lg;
+                        font-family: 'titre';
+                        color: $color-dark;
+                        // text-shadow: -1px 1px 3px $color-primary;
+                    }
+
+                    &-title {
+                        font-size: $fs-md;
+                        font-family: 'text';
+                        color: $color-primary;
+                        // text-shadow: -1px 1px 3px $color-primary;
+                    }
+
+                    &-role {
+                        background-color: $color-light-transparent;
+                        color: #001330;
+                        padding: 5px 1rem;
+                        box-shadow: 0 0 2px $color-dark;
+                        border-radius: 5px;
+                        font-size: $fs-sm;
+                    }
+
+                    &-statut-actif {
+                        background-color: #55d47f;
+                        color: #003006;
+                        padding: 5px 1rem;
+                        box-shadow: 0 0 2px $color-dark;
+                        border-radius: 5px;
+                        font-size: $fs-sm;
+                    }
+
+                    &-statut-inactif {
+                        background-color: #c8cfcad2;
+                        color: $color-primary;
+                        padding: 5px 1rem;
+                        box-shadow: 0 0 2px $color-dark;
+                        border-radius: 5px;
+                        font-size: $fs-sm;
+                    }
+
+                    &-statut-rupture {
+                        background-color: #d83550;
+                        color: $color-light;
+                        padding: 5px 1rem;
+                        box-shadow: 0 0 2px $color-dark;
+                        border-radius: 5px;
+                        font-size: $fs-sm;
+                    }
+                }
+            }
+
+            // FORMULAIRE
+            &-form {
+                background-color: $color-light;
+                padding: 1rem;
+                border-radius: 10px;
+                @include flex(column, start, center);
+                gap: 1rem;
+
+                &-row {
+                    width: 100%;
+                    display: grid;
+                    grid-template-columns: repeat(2, 1fr);
+                    gap: 1rem;
+
+                    @media (max-width: $lg) {
+                        display: grid;
+                        grid-template-columns: 1fr;
+                    }
+
+                    &-input {
+                        @include input();
+                        border: 2px solid $color-dark;
+                        resize: none;
+                    }
+
+                    &-select {
+                        @include input();
+                        border: 2px solid $color-dark;
+                        cursor: pointer;
+                    }
+
+                    &-btn {
+                        @include btnPub($bg: $color-dark);
+                        width: 200px;
+
+                        &:hover {
+                            transform: translateY(2px);
+                            box-shadow: 0 1px 1px $color-primary;
+                        }
+                    }
+                }
+            }
+
+        }
+
+        &-center {
+            width: 100%;
+            text-align: center;
+
+            &-btn {
+                border: 2px solid $color-dark;
+                border-radius: 20px;
+                padding: 5px 1rem;
+                color: $color-dark;
+
+                &:hover {
+                    background-color: $color-light;
+                    border: 2px solid $color-light;
+                    color: $color-dark;
+                }
+            }
+        }
+    }
+}
+
+
+.disabled-btn {
+    pointer-events: none;
+    opacity: 0.4;
+}
+
+// Icon blue
+.icon-dark {
+    color: $color-dark;
+    font-size: $fs-sm;
+}
+
+.icon-green {
+    color: green;
+    font-size: $fs-sm;
+}
+
+// Message 
+.equipes-form-error {
+    color: red;
+    font-weight: bold;
+}
+
+.equipes-form-succes {
+    color: green;
+    font-weight: bold;
+}
+
+// Voir image
+.voirImage {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.952);
+    z-index: 20;
+    @include flex(row, center, start);
+    padding-top: 3rem;
+
+    &-content {
+        background-color: $color-primary;
+        width: 60%;
+        max-height: 100%;
+
+        padding: 4rem 2rem 2rem 2rem;
+        border-radius: 6px;
+        position: relative;
+
+        @media (max-width: $lg) {
+            width: 90%;
+        }
+
+        &-bloc {
+            display: flex;
+            justify-content: space-between;
+
+            &-times {
+                background-color: $color-secondary;
+                width: 30px;
+                height: 30px;
+                font-size: $fs-md;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                &:hover {
+                    background-color: $color-secondary-light;
+                }
+            }
+
+            &-download {
+                background-color: $color-dark;
+                width: max-content;
+                padding: 1rem;
+                height: 30px;
+                display: flex;
+                gap: 1rem;
+                font-size: $fs-sm;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+
+                &:hover {
+                    background-color: $color-dark-light;
+                }
+            }
+        }
+
+        &-image {
+            width: 100%;
+            max-height: 500px;
+            overflow: auto;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+
+            &-img {
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+
+}

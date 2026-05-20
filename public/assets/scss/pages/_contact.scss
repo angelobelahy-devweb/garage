@@ -1,0 +1,271 @@
+.page {
+    .ligne {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr;
+        padding: 2rem;
+        align-items: center;
+
+        @media (max-width: $lg) {
+            @include flex(column, center, center);
+
+        }
+
+        .page-left {
+            @include flex(row, center, center);
+
+            &-image {
+                width: 400px;
+                height: 400px;
+                overflow: hidden;
+                // border-radius: 50%;
+
+                img {
+                    max-width: 100%;
+                    max-height: 100%;
+                }
+            }
+        }
+
+        .page-right {
+            width: 100%;
+            position: relative;
+            padding: 0 3rem;
+
+            &-car {
+                position: absolute;
+                z-index: 1;
+                right: 3rem;
+                top: 10rem;
+                max-width: 100%;
+            }
+
+            &-form {
+                &-title {
+                    @include titre();
+                }
+
+                @extend .page-login;
+                width: 100%;
+                position: relative;
+                z-index: 2;
+
+                .page-login-input {
+                    background-color: $color-light-transparent;
+                }
+
+                .page-login-textarea {
+                    background-color: $color-light-transparent;
+                    height: 8rem;
+                }
+
+            }
+        }
+    }
+}
+
+.contact {
+    @include flex(column, center, center);
+    min-height: 100vh;
+    position: relative;
+    background-image: linear-gradient(#000000be, #000000be), url('./../img/car/contact.JPG');
+    background-size: cover;
+
+
+
+
+    .ligneContact {
+        width: 100%;
+        height: 100%;
+        overflow-y: hidden;
+        display: grid;
+        grid-template-columns: 1fr 2fr;
+        align-items: center;
+        padding: 5rem 1.5rem 3rem 4.5rem;
+        will-change: transform;
+        overflow-x: hidden;
+
+        @media (max-width: $lg) {
+            display: grid;
+            grid-template-columns: 1fr;
+            padding: 3rem 1rem;
+        }
+
+        &-left {
+            @include flex(row, center, center);
+
+            @media (max-width: $lg) {
+                position: absolute;
+                z-index: 1;
+            }
+
+            &-image {
+                width: 100%;
+                height: 300px;
+                overflow: hidden;
+
+                img {
+                    max-width: 100%;
+                    max-height: 100%;
+                    object-fit: cover;
+                }
+            }
+        }
+
+        &-right {
+            width: 100%;
+            position: relative;
+            padding: 0 3rem;
+            z-index: 2;
+
+            @media (max-width: $lg) {
+                background-color: #000000de;
+                border-radius: 20px;
+            }
+
+
+            &-car {
+                position: absolute;
+                z-index: 1;
+                right: 3rem;
+                top: 10rem;
+                max-width: 100%;
+                filter: brightness(20%);
+            }
+
+            &-form {
+                &-title {
+                    @include titre();
+                }
+
+                @extend .page-login;
+                width: 100%;
+                position: relative;
+                z-index: 2;
+                padding-top: 1rem;
+
+                &-input {
+                    @include input();
+                }
+
+                &-textarea {
+                    @include input();
+
+                    @include textarea();
+                }
+
+                .btn-fixed {
+                    padding: 1.8rem;
+                    position: relative;
+                    &-img {
+                        width: 60%;
+                        position: absolute;
+                        top: 0;
+                        left: 50%;
+                        transform: translateX(-50%);
+                    }
+                }
+
+                &-btn {
+                    @include btnPub($bg: $color-secondary);
+                }
+
+            }
+        }
+
+    }
+}
+
+.avi {
+    @include swipper();
+    @include avis();
+    background-image: linear-gradient(#000000be, #000000be), url('./../img/car/contact.JPG');
+    background-size: cover;
+    padding-top: 8rem;
+    will-change: transform;
+    overflow-x: hidden;
+
+
+    &-donner {
+        @include btnPub();
+        color: $color-primary;
+        font-weight: bold;
+        position: relative;
+        z-index: 9;
+
+        &:hover {
+            transform: translateY(5px);
+        }
+    }
+}
+
+.avi-container {
+    width: 100%;
+    height: 100%;
+    z-index: 10;
+    background-image: linear-gradient(#000000be, #000000be), url('./../img/car/contact.JPG');
+    background-size: cover;
+
+    &-bloc {
+        padding: 8rem 6rem;
+        width: 100%;
+
+        @media (max-width: $lg) {
+            padding: 6rem 3rem;
+
+        }
+
+        @media (max-width: $md) {
+            padding: 5rem 1rem;
+
+        }
+
+        &-card {
+            // background: $color-primary;
+            padding: 25px;
+            border-radius: 12px;
+            @include flex(column, center, center);
+            gap: 2rem;
+            margin-bottom: 1rem;
+
+            &-input,
+            &-textarea {
+                width: 100%;
+                margin-bottom: 10px;
+                padding: 14px;
+                border: none;
+                border-radius: 8px;
+                outline: none;
+                color: $color-primary;
+
+            }
+
+            
+        }
+
+        &-review {
+            // background-color: red;
+            border-radius: 10px;
+            @include flex(column, start, start);
+            gap: 1rem;
+
+            &-reviews {
+                box-shadow: 0 5px 5px $color-light-transparent;
+                width: 100%;
+                padding: 1rem;
+            }
+        }
+
+        &-btn {
+            @include btnPub($bg: $color-secondary);
+            color: $color-light;
+            cursor: pointer;
+
+            &:hover {
+                background-color: $color-secondary-light;
+            }
+        }
+    }
+
+
+}

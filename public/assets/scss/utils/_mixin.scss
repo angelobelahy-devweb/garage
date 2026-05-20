@@ -1,0 +1,775 @@
+@mixin flex($direction: row, $justify: center, $align: center) {
+    width: 100%;
+    display: flex;
+    flex-direction: $direction;
+    justify-content: $justify;
+    align-items: $align;
+}
+
+@mixin arrowRight($color: $color-dark, $color-hover: $color-secondary) {
+    color: $color;
+    font-size: 1.6rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+    border: 2px solid $color;
+
+    &:hover {
+        cursor: pointer;
+        transform: translateX(2px);
+        color: $color-hover;
+        border: 2px solid $color-hover;
+    }
+}
+
+@mixin titre($color: $color-light, $bg: $color-secondary, $text: uppercase) {
+    text-transform: $text;
+    position: relative;
+    color: $color;
+
+    &::after {
+        content: "";
+        background-color: $bg;
+        width: 50px;
+        height: 3px;
+        position: absolute;
+        bottom: -0.2rem;
+        left: 0;
+        border-radius: 5px;
+    }
+}
+
+@mixin grid($l: 1fr, $c: 1fr, $r: 1fr) {
+    width: 100%;
+    display: grid;
+    grid-template-columns: $l $c $r;
+}
+
+@mixin btnPub($bg: $color-warning, $color: $color-light) {
+    background-color: $bg;
+    color: $color;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    border: none;
+    border-radius: 5px;
+    font-size: $fs-sm;
+}
+
+@mixin information($bg: $color-dark, $color1: $color-light, $color2: $color-light) {
+
+    width: 100%;
+    background-color: $bg;
+    position: relative;
+
+
+    &-fonds {
+        position: absolute;
+        width: 100%;
+        left: 0;
+        right: 0;
+        bottom: -18rem;
+        z-index: 1;
+
+        @media (max-width: $lg) {
+            position: absolute;
+            width: 100%;
+            bottom: -14rem;
+        }
+    }
+
+    &-titles {
+        font-family: 'titre';
+        font-size: 3rem;
+        color: $color1;
+        text-align: center;
+
+        &-text {
+            font-family: 'titre';
+            color: $color2;
+        }
+    }
+
+    &-para {
+        text-align: center;
+        font-size: $fs-md;
+    }
+
+    &-bloc {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: start;
+        align-items: start;
+        padding: 1rem 0;
+        position: relative;
+        z-index: 2;
+        
+        &-grid {
+            width: 100%;
+            display: flex;
+            justify-content: start;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.2rem;
+            padding-top: 1rem;
+            // ≥ 3 éléments (desktop)
+            &.is-space-between {
+                justify-content: space-between;
+            }
+            
+            // Mobile : toujours centré
+            @media (max-width: $md) {
+                justify-content: center;
+                &.is-space-between {
+                    justify-content: center;
+                }
+            }
+
+            &-fond {
+                width: 250px;
+                height: 250px;
+                background-image: linear-gradient(90deg, $color-light 50%, $color-primary 50%);
+                box-shadow: 0 2px 1px $color-light;
+                border-radius: 10px;
+                position: relative;
+                overflow: hidden;
+
+                @media (max-width: $md) {
+                    width: 250px;
+                    height: 250px;
+                }
+
+                &:hover {
+                    box-shadow: 0 5px 3px $color-light;
+                    transform: translateY(-5px);
+                }
+
+                &-description {
+                    position: absolute;
+                    width: 100%;
+                    height: 100%;
+                    background-color: $color-light-transparent;
+                    z-index: 3;
+                    top: 9rem;
+                    border-radius: 0 20rem 0 0;
+                    padding-top: 3rem;
+                    text-align: center;
+
+                    @media (max-width: $md) {
+                        position: absolute;
+                        top: 14rem;
+                    }
+
+                    &-fixed {
+                        color: $color-secondary;
+                        font-size: 12px;
+                        position: absolute;
+                        left: 10px;
+                        top: 1rem;
+                        font-weight: bold;
+                    }
+
+                    @media (max-width: $sm) {
+                        position: absolute;
+                        padding-top: 1rem;
+                        top: 15rem;
+                    }
+
+
+                    &-titlePro {
+                        @include flex(row, center, center);
+                        gap: 1rem;
+                        color: $color-light;
+                        text-transform: uppercase;
+                        font-size: $fs-sm;
+                        margin: auto;
+                        margin-top: 10px;
+                        background-color: $color-dark-light;
+                        max-width: max-content;
+                        padding: 9px 1rem;
+                        border-radius: 20px;
+                    }
+
+                    &-text {
+                        color: $color-primary;
+                        margin-top: 2.5rem;
+                        font-size: $fs-md;
+
+                        @media (max-width: $md) {
+                            margin-top: 3rem;
+                        }
+                    }
+
+                    &-info {
+                        color: $color-primary;
+                        background-color: $color-secondary;
+                        color: white;
+                        padding: 1rem;
+                        font-size: $fs-sm;
+                        letter-spacing: 1px;
+
+                        &:hover {
+                            background-color: $color-secondary-light;
+                        }
+                    }
+
+                    &-dark {
+                        color: $color-primary;
+                        background-color: $color-dark;
+                        color: white;
+                        padding: 1rem 0.8rem 1rem 1.4rem;
+                        font-size: $fs-sm;
+                        width: 30px;
+                        height: 30px;
+                        letter-spacing: 1px;
+                        margin-right: 0.5rem;
+
+                        &:hover {
+                            background-color: $color-dark-light;
+                        }
+                    }
+                }
+
+                &-title {
+                    color: $color-dark;
+                    text-transform: uppercase;
+                    font-size: 1.5rem;
+                    margin-bottom: 1rem;
+                }
+
+                &-para {
+                    color: $color-primary;
+                    text-align: center;
+                }
+
+                &-icon {
+                    color: $color-secondary;
+                    font-size: $fs-xl;
+                    background-color: $color-light;
+                    box-shadow: 2px 2px 10px $color-dark;
+                    @include flex(row, center, center);
+                    width: 100px;
+                    height: 100px;
+                    border-radius: 50%;
+                    position: relative;
+                    top: -2rem;
+                }
+
+                &-image {
+                    width: 250px;
+                    height: 250px;
+                    overflow: hidden;
+
+                    @media (max-width: $md) {
+                        width: 100%;
+                        height: 250px;
+                    }
+
+                    img {
+                        width: 100%;
+                        height: 100%;
+                        object-fit: cover;
+                    }
+                }
+
+                &-boite {
+                    width: 100%;
+                    display: flex;
+                    justify-content: end;
+                    padding-top: 2rem;
+
+                    .arrow-services {
+                        @include arrowRight();
+                    }
+                }
+            }
+        }
+
+        // Propos
+
+        &-equipe {
+            @include titre();
+        }
+    }
+
+    &-bloc-grid-fond:hover &-bloc-grid-fond-description {
+        position: absolute;
+        top: 0;
+        border-radius: 0;
+    }
+}
+
+@mixin services($bg: $color-dark, $bg1: $color-light, $bg2: $color-secondary, $bg3: $color-primary, $bg4: $color-dark-light) {
+
+    width: 100%;
+    padding: 3rem;
+    text-align: center;
+    background-color: $bg;
+    position: relative;
+
+    //  will-change: transform;
+    // overflow-x: hidden;
+    @media (max-width: $sm) {
+        padding: 1rem 0.5rem;
+    }
+
+    &-fonds {
+        position: absolute;
+        width: 100%;
+        left: 0;
+        right: 0;
+        bottom: -18rem;
+        z-index: 1;
+
+        @media (max-width: $lg) {
+            position: absolute;
+            width: 100%;
+            bottom: -14rem;
+        }
+
+        @media (max-width: $md) {
+            position: absolute;
+            width: 100%;
+            bottom: -12rem;
+        }
+    }
+
+    &-titles {
+        font-family: 'titre';
+        font-size: 3rem;
+        // font-weight: bold;
+
+        &-text {
+            font-family: 'titre';
+
+            color: $bg3;
+        }
+    }
+
+    &-bloc {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: start;
+        padding: 1rem;
+        position: relative;
+        z-index: 2;
+
+        &-grid {
+            width: 100%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            padding-top: 1rem;
+            justify-content: center;
+
+            @media (max-width: $lg) {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            @media (max-width: $md) {
+                display: grid;
+                grid-template-columns: 1fr;
+            }
+
+            &-fond {
+                background-color: $bg1;
+                box-shadow: 0 2px 1px white;
+                border-radius: 10px;
+                padding: 1rem;
+
+                &:hover {
+                    box-shadow: 0 5px 3px white;
+                    transform: translateY(-5px);
+
+                }
+
+                // &:hover .services-bloc-grid-fond-icon.fa-truck-monster,
+                // &:hover .services-bloc-grid-fond-icon.fa-spray-can-sparkles,
+                // &:hover .services-bloc-grid-fond-icon.fa-tools,
+                // &:hover .services-bloc-grid-fond-icon.fa-wrench,
+                // &:hover .services-bloc-grid-fond-icon.fa-oil-can,
+                // &:hover .services-bloc-grid-fond-icon.fa-car-battery {
+                //     position: relative;
+                //     transition: transform 2s ease-in-out;
+                //     transform: rotate(-360deg);
+                // }
+
+                &-title {
+                    color: $bg;
+                    text-transform: uppercase;
+                    font-size: 1.5rem;
+                    margin-bottom: 1rem;
+                }
+
+                &-titlePro {
+                    @include flex(row, center, center);
+                    gap: 1rem;
+                    color: $bg1;
+                    text-transform: uppercase;
+                    font-size: 1rem;
+                    margin: auto;
+                    margin-top: 10px;
+                    background-color: $bg4;
+                    max-width: max-content;
+                    padding: 9px 1rem;
+                    border-radius: 20px;
+                }
+
+                &-para {
+                    color: $bg3;
+                }
+
+                &-icon {
+                    color: $bg2;
+                    font-size: $fs-xl;
+                    // margin-bottom: 2rem;
+                    background-color: $bg1;
+                    box-shadow: 2px 2px 10px $bg;
+                    @include flex(row, center, center);
+                    width: 100px;
+                    height: 100px;
+                    border-radius: 50%;
+                    position: relative;
+                    top: -2rem;
+                }
+
+                &-image {
+                    width: 100%;
+                    height: 300px;
+                    overflow: hidden;
+
+                    img {
+                        max-width: 100%;
+                        max-height: 100%;
+                        object-fit: cover;
+                    }
+                }
+
+                &-boite {
+                    width: 100%;
+                    display: flex;
+                    justify-content: end;
+                    padding-top: 2rem;
+
+                    .arrow-services {
+                        @include arrowRight();
+                    }
+                }
+            }
+        }
+
+        // Propos
+
+        &-equipe {
+            text-transform: uppercase;
+            position: relative;
+
+            &::after {
+                content: "";
+                background-color: $bg2;
+                width: 50px;
+                height: 3px;
+                position: absolute;
+                bottom: -0.2rem;
+                left: 0;
+                border-radius: 5px;
+            }
+        }
+    }
+
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-truck-monster,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-spray-can-sparkles,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-tools,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-shower,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-laptop-code,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-wrench,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-car-crash,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-oil-can,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-car-battery,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-gauge-high,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-ear-listen,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-car-burst,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-triangle-exclamation,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-filter,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-temperature-high,
+    &-bloc-grid-fond:hover &-bloc-grid-fond-icon.fa-compact-disc {
+        position: relative;
+        transition: transform 2s ease-in-out;
+        transform: rotate(-360deg);
+    }
+
+}
+
+@mixin avis($color1: $color-dark, $color2: $color-light, $color3: $color-light) {
+    background-color: $color-light;
+    color: $color-primary;
+    padding: 0 4rem;
+
+    &-slider {
+        @include flex(column, start, center);
+        background-color: $color-light-transparent;
+        gap: 1rem;
+        width: 400px;
+        border-radius: 0 0 20px 20px;
+        box-shadow: 0 5px 10px $color-dark;
+        padding: 2rem;
+        margin: 2rem 0;
+        cursor: grab;
+        position: relative;
+
+        &-quote {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            font-size: 2rem;
+            color: $color-dark;
+        }
+
+        &-row {
+
+            @include flex(row, start, center);
+            gap: 5px;
+
+            &-etoile {
+                font-size: 1.5rem;
+                color: $color-dark;
+
+                &-light {
+                    font-size: 1.5rem;
+                    color: $color-gray;
+                }
+            }
+
+            &-image {
+                width: 80px;
+                height: 80px;
+                object-fit: cover;
+                border-radius: 50%;
+
+                @media (max-width: $lg) {
+                    width: 60px;
+                    height: 60px;
+                }
+
+                @media (max-width: $md) {
+                    width: 50px;
+                    height: 50px;
+                }
+            }
+
+            &-name {
+                color: $color-secondary;
+                font-size: $fs-md;
+            }
+
+            &-description {
+                color: $color-primary;
+                font-size: $fs-sm;
+            }
+        }
+    }
+
+    &-top {
+        text-align: center;
+        position: relative;
+        z-index: 2;
+
+        &-titles {
+            font-family: 'titre';
+            font-size: 3rem;
+            color: $color1;
+
+            &-text {
+                font-family: 'titre';
+
+                color: $color2;
+            }
+        }
+
+        &-description {
+            color: $color3;
+        }
+    }
+
+    &-center {
+        background-color: red;
+        width: 100%;
+        position: relative;
+        z-index: 4;
+
+        .next-icon {
+            color: $color-dark;
+            border-radius: 50%;
+            @include flex(row, center, center);
+            width: 50px;
+            height: 50px;
+            outline: none;
+            background-color: $color-light-transparent;
+            font-size: 1.6rem;
+            cursor: pointer;
+            position: absolute;
+            top: 0;
+            right: 0;
+            z-index: 3;
+            transform: translateY(-50%, -50%);
+
+        }
+
+        .next-icon:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 3px $color-primary;
+        }
+
+        .prev-icon {
+            color: $color-dark;
+            border-radius: 50%;
+            outline: none;
+            @include flex(row, center, center);
+            width: 50px;
+            height: 50px;
+            background-color: $color-light-transparent;
+            font-size: 1.6rem;
+            cursor: pointer;
+            position: absolute;
+            top: 0;
+            right: 4rem;
+            transform: translateY(-50%, -50%);
+            z-index: 3;
+
+            @media (max-width: $md) {
+                position: absolute;
+                right: 5rem;
+            }
+        }
+
+        .prev-icon:active {
+            transform: translateY(5px);
+            box-shadow: 0 5px 3px $color-primary;
+        }
+    }
+
+    &-bottom {
+        position: relative;
+        z-index: 2;
+        // background-color: red;
+        padding-top: 3rem;
+    }
+}
+
+@mixin swipper() {
+    .swiper {
+        width: 100%;
+        height: 100%;
+
+        .swiper-slide {
+            text-align: center;
+            font-size: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+            p {
+                display: block;
+                width: 100%;
+                height: 100%;
+            }
+        }
+    }
+}
+
+@mixin profil() {
+    @include flex($direction: row, $justify: center, $align: center);
+    width: 50px;
+    height: 50px;
+    clip-path: circle();
+    overflow: hidden;
+
+    img {
+        min-width: 100%;
+        min-height: 100%;
+        object-fit: cover;
+    }
+}
+
+// Login
+@mixin input() {
+    width: 100%;
+    padding: 0.6rem;
+    border: none;
+    outline: none;
+    border-radius: 5px;
+    color: $color-dark;
+
+    &::-webkit-file-upload-button {
+        @include btnPub($bg: transparent);
+        border-radius: 0;
+        border: 2px solid $color-light;
+    }
+
+    &:focus {
+        border: 2px solid $color-secondary;
+    }
+}
+
+@mixin textarea() {
+    height: 5rem;
+    resize: none
+}
+
+@mixin container($bg: $color-primary) {
+    width: 100%;
+    // padding: 3rem;
+    text-align: center;
+    background-color: $bg;
+    position: relative;
+}
+
+@mixin title($color1: $color-light, $color2: $color-dark) {
+
+    font-family: 'titre';
+    font-size: 3rem;
+    color: $color1;
+
+    &-text {
+        font-family: 'titre';
+        color: $color2;
+    }
+
+}
+
+// @mixin info() {
+//     background-color: $color-primary;
+//     padding: 0.5rem 1rem;
+//     border-radius: 5px;
+// }
+
+// @mixin return() {
+//     position: fixed;
+//     top: 1rem;
+//     left: 1rem;
+//     display: flex;
+//     align-items: center;
+//     gap: 1rem;
+//     background-color: $color-primary-light;
+//     padding: 2px 1rem;
+//     border-radius: 2px;
+
+//     .return {
+//         animation: anim 0.3s infinite alternate;
+//     }
+
+//     @keyframes anim {
+//         from {
+//             transform: translateX(0);
+//         }
+
+//         to {
+//             transform: translateX(2px);
+//         }
+//     }
+// }

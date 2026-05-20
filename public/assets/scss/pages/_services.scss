@@ -1,0 +1,196 @@
+.pageServices {
+    .page {
+        min-height: 100vh;
+        max-height: 100%;
+        position: relative;
+        @include flex(column, center, center);
+        padding-top: 8rem;
+        padding-bottom: 2rem;
+        background-color: $color-dark;
+
+        &-title {
+            @include titre();
+        }
+
+        &-login {
+            @include flex(column, center, center);
+            width: 500px;
+            gap: 1rem;
+
+            @media (max-width: $lg) {
+                width: 500px;
+            }
+
+
+            &-pwd {
+                width: 100%;
+                position: relative;
+
+                &-eye {
+                    position: absolute;
+                    top: 0.5rem;
+                    right: 1rem;
+                    cursor: pointer;
+                    color: $color-dark;
+                }
+            }
+
+            &-input {
+                width: 100%;
+                padding: 0.6rem;
+                border: none;
+                outline: none;
+                border-radius: 5px;
+                color: $color-dark;
+            }
+
+            &-textarea {
+                width: 100%;
+                height: 5rem;
+                padding: 0.6rem;
+                border: none;
+                outline: none;
+                border-radius: 5px;
+                color: $color-dark;
+                resize: none
+            }
+
+            &-btn {
+                @include btnPub($color-secondary, $color-light);
+
+                &:hover {
+                    background-color: $color-secondary-light;
+                }
+            }
+
+            &-description {
+                font-size: $fs-sm;
+
+                &-color {
+                    color: $color-primary;
+                }
+            }
+
+            &-hr {
+                width: 100%;
+                height: 1px;
+                background-color: $color-primary;
+            }
+        }
+    }
+
+    position: relative;
+    padding: 2rem;
+    background-color: $color-dark;
+
+    &-info {
+        position: absolute;
+        top: 2rem;
+        right: 4rem;
+        border-radius: 10px;
+        width: 300px;
+
+        &-pricing {
+            background-image: linear-gradient(315deg, $color-light-transparent 85%, $color-dark 80%);
+            border-top-left-radius: 20px;
+            box-shadow: -10px -10px 5px black;
+            // border-radius: 10px;
+            color: black;
+
+            &-price {
+                &-span {
+                    font-weight: bold;
+                }
+            }
+        }
+    }
+
+    &-top {
+        width: 100%;
+        @include flex(column, start, center);
+        gap: 1rem;
+
+        .btn-fixed {
+            padding: 3rem;
+            position: relative;
+
+            &-img {
+                width: 60%;
+                position: absolute;
+                top: 0;
+                left: 50%;
+                transform: translateX(-50%)
+            }
+        }
+
+        &-para {
+            letter-spacing: 1px;
+        }
+
+        &-mecano {
+            width: 200px;
+        }
+
+        &-title {
+            @include titre($text: initial);
+        }
+
+        &-form {
+            padding-top: 2rem;
+            @include flex(column, center, center);
+            width: 90%;
+            gap: 1rem;
+            background-color: $color-primary;
+            border-radius: 10px;
+            padding: 2.5rem 1rem 0 1rem;
+
+
+            &-flex {
+                @include flex(row, space-between, center);
+                gap: 1rem;
+
+                @media (max-width: $lg) {
+                    @include flex(column, center, center);
+                }
+
+                &-input {
+                    @include input();
+                }
+
+                &-textarea {
+                    @include input();
+                    @include textarea();
+                }
+            }
+
+            &-start {
+                width: 100%;
+                display: flex;
+                gap: 1rem;
+                justify-content: start;
+
+                &-eye {
+                    cursor: pointer;
+                }
+            }
+
+            .btn-fixed {
+                padding: 1.8rem;
+                position: relative;
+
+                &-img {
+                    width: 60%;
+                    position: absolute;
+                    top: 0;
+                    left: 50%;
+                    transform: translateX(-50%)
+                }
+            }
+
+            &-btn {
+                @extend .page-login-btn;
+            }
+        }
+    }
+
+}

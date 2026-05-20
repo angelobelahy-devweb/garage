@@ -1,0 +1,40 @@
+.page {
+    &-flex {
+        @include flex(row, space-between, center);
+        width: 500px;
+        padding: 1rem 0;
+
+        &-btn {
+            background-color: $color-primary;
+            border: none;
+            padding: 0.6rem 2rem;
+            cursor: pointer;
+
+            &:hover {
+                background-color: $color-secondary;
+            }
+        }
+    }
+
+    &-register {
+        @extend .page-login;
+        width: 90%;
+
+        &-flex {
+            @include flex(row, space-between, center);
+            gap: 1rem;
+            @media (max-width: $lg) {
+                @include flex(column, center, center);
+            }
+        }
+        &-start {
+            width: 100%;
+            display: flex;
+            gap: 1rem;
+            justify-content: start;
+            &-eye {
+                cursor: pointer;
+            }
+        }
+    }
+}

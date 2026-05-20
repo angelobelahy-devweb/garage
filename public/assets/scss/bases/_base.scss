@@ -1,0 +1,333 @@
+@font-face {
+    font-family: 'text';
+    src: url('./../fonts/text.ttf');
+}
+
+@font-face {
+    font-family: 'titre';
+    src: url('./../fonts/titre.ttf');
+}
+
+@font-face {
+    font-family: 'text1';
+    src: url('./../fonts/text1.ttf');
+}
+
+@font-face {
+    font-family: 'titre1';
+    src: url('./../fonts/titre1.ttf');
+}
+
+* {
+    font-family: sans-serif;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    transition: 0.3s;
+    color: inherit;
+    scroll-behavior: smooth;
+    letter-spacing: 1px;
+    text-wrap: wrap;
+    // will-change: translate;
+    // overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    cursor: pointer;
+}
+
+li {
+    list-style: none;
+}
+
+html {
+    font-size: 100%;
+    background-color: $color-light;
+
+    @media (max-width: $lg) {
+        font-size: 90%;
+    }
+
+    @media (max-width: $md) {
+        font-size: 70%;
+    }
+
+    @media (max-width: $sm) {
+        font-size: 65%;
+    }
+}
+
+body {
+    width: 100%;
+    max-height: 100vh;
+    background-color: $color-primary;
+    color: $color-light;
+    position: relative;
+    overflow-y: hidden;
+    // overflow-x: hidden;
+
+}
+
+
+
+@keyframes shadowMessenger {
+    0% {
+        box-shadow: 5px 5px 0 $color-light;
+
+    }
+
+    100% {
+        box-shadow: 5px 5px 1rem $color-light;
+
+    }
+}
+
+// MAP
+.leaflet {
+    width: 100%;
+    background-color: $color-dark;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem;
+    position: relative;
+    z-index: 1;
+
+    &-content {
+        width: 94%;
+        display: grid;
+        grid-template-columns: max-content 1fr;
+        border: 2px solid $color-light;
+        border-radius: 1rem;
+        overflow: hidden;
+        animation: borderLight 5s linear infinite alternate;
+
+        @media (max-width: $lg) {
+            grid-template-columns: 1fr;
+        }
+
+        &-contact {
+            background: $color-dark;
+            display: flex;
+            flex-direction: column;
+            padding: 1rem 1rem 4rem 1rem;
+            gap: 1rem
+        }
+
+        &-map {
+            width: 100%;
+            background-color: $color-primary;
+            height: 300px;
+
+        }
+    }
+
+    @keyframes borderLight {
+        0% {
+            border: 2px solid $color-light;
+        }
+
+        50% {
+            border: 2px solid $color-primary;
+        }
+
+        100% {
+            border: 2px solid $color-dark;
+        }
+
+    }
+}
+
+// Label 
+.adminContent {
+    width: 100%;
+    position: relative;
+
+    &-label {
+        width: max-content;
+        position: absolute;
+        top: -5px;
+        left: 1rem;
+        background-color: $color-light;
+        padding: 0 5px;
+        font-size: 10px;
+        color: $color-primary;
+        border-radius: 1rem;
+        z-index: 1;
+    }
+}
+
+
+// Page d'erreur
+.page_error {
+    @include flex(column, center, center);
+    width: 100%;
+    height: 100vh;
+    background-color: $color-primary;
+
+    &-titles {
+        font-family: 'titre';
+        color: $color-secondary;
+        font-size: 3rem;
+        text-align: center;
+
+        &-text {
+            font-family: 'titre';
+            color: $color-light-transparent;
+
+        }
+    }
+}
+
+/* Avant apparition */
+
+/* Avant scroll : caché + légèrement décalé */
+.scroll-anim {
+    opacity: 0;
+    transform: translateY(-50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+/* Après scroll : visible */
+.scroll-anim.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scroll-left,
+.scroll-right {
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Avant apparition */
+.scroll-left {
+    transform: translateX(-60px);
+}
+
+.scroll-right {
+    transform: translateX(60px);
+}
+
+/* Après apparition */
+.scroll-left.show,
+.scroll-right.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* État avant animation */
+.stagger {
+    opacity: 0;
+    transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+/* Départs */
+.stagger-left {
+    transform: translateX(-60px);
+}
+
+.stagger-right {
+    transform: translateX(60px);
+}
+
+/* État final */
+.stagger.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+// mentions.php
+.mentions-legal {
+    width: 100%;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 1rem;
+
+    &-item {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        color: $color-light;
+        font-size: $fs-sm;
+
+        &-link:hover {
+            color: $color-secondary;
+        }
+    }
+}
+
+// voir_piece.php
+#image-contain {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+// checkout.php
+.capture-content {
+    width: 200px;
+    min-height: 200px;
+    max-height: 100%;
+    border: 2px solid $color-light;
+    position: relative;
+    display: flex;
+    cursor: pointer;
+    align-items: center;
+
+    &-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 0;
+
+    }
+}
+
+// header.php
+section {
+    padding: 60px 10%;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 25px;
+}
+
+.service-card {
+    background: $color-light;
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.service-card i {
+    font-size: 2.8rem;
+    color: $color-warning;
+    margin-bottom: 15px;
+}
+// SELECT
+select, 
+::picker(select) {
+    appearance: base-select;
+    width: 250px;
+    overflow: hidden;
+}
+::picker(select) {
+    border: 0;
+    margin: .4rem 0;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.15);
+    border-radius: .5rem;
+    background-color: $color-dark;
+}
+option {
+    font-size: 12px;
+    padding: 12px;
+    color: $color-light;
+}
